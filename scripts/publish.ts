@@ -7,8 +7,11 @@ const WIKIS = _wikis as Wikis;
 
 const WIKIMEDIA_USERNAME = Deno.env.get("WIKIMEDIA_USERNAME");
 const WIKIMEDIA_PASSWORD = Deno.env.get("WIKIMEDIA_PASSWORD");
+
+const UNDER_GITHUB_ACTIONS = Deno.env.get("GITHUB_ACTIONS") === "true";
+
 const USER_AGENT =
-    `DinhHuy2010/wikimedia-userscripts Deno/${Deno.version.deno}`;
+    `DinhHuy2010/wikimedia-userscripts Deno/${Deno.version.deno} (+https://meta.wikimedia.org/wiki/User:DinhHuy2010)`;
 
 async function loadConfig() {
     const module = await import("../config.ts");
@@ -17,7 +20,13 @@ async function loadConfig() {
 const conf = await loadConfig();
 
 function createEditSummary(page: string): string {
-    return `Update ${page} from wikimedia-userscripts repository`;
+    if (!UNDER_GITHUB_ACTIONS) {
+        return `Update ${page} from wikimedia-userscripts repository`;
+    }
+    const sha = Deno.env.get("GITHUB_SHA")?.slice(0, 7) || "unknown";
+    const ref = Deno.env.get("GITHUB_REF") || "unknown";
+    const runId = Deno.env.get("GITHUB_RUN_ID") || "unknown";
+    return `Update ${page} from wikimedia-userscripts repository via GitHub Actions (${sha}@${ref} via run #${runId})`;
 }
 
 async function publishFromBuildTarget(target: BuildTarget) {
@@ -70,6 +79,12 @@ export async function main(): Promise<void> {
             "WIKIMEDIA_USERNAME and WIKIMEDIA_PASSWORD must be set in the environment.",
         );
         Deno.exit(1);
+    }
+    console.log(`Publishing scripts...`);
+    if (UNDER_GITHUB_ACTIONS) {
+        console.info(
+            "Running under GitHub Actions!",
+        );
     }
     const promises = (await getBuildTargets()).map((target) =>
         publishFromBuildTarget(target).then(

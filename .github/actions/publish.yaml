@@ -1,0 +1,41 @@
+name: Publish Wikimedia userscripts
+
+on:
+  push:
+    branches: [nextgen-2026]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-wikimedia
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/nextgen-2026'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Build bundles
+        run: deno task build
+
+      - name: Check both bundles exist
+        run: |
+          test -s build/global.js
+          test -s build/global.css
+          echo "OK: Both bundles exist!"
+
+      - name: Publish to Meta-Wiki
+        env:
+          WIKIMEDIA_USERNAME: ${{ secrets.WIKIMEDIA_USERNAME }}
+          WIKIMEDIA_PASSWORD: ${{ secrets.WIKIMEDIA_PASSWORD }}
+          USER_AGENT:
+        run: deno run --allow-read=./build/,./scripts/built-files.json --allow-env --allow-net --allow-sys scripts/publish.ts
