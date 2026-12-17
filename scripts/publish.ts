@@ -5,9 +5,9 @@ import { BuildTarget } from "./types.ts";
 
 const WIKIS = _wikis as Wikis;
 
-const WIKIMEDIA_USERNAME = Deno.env.get("WIKIMEDIA_USERNAME");
-const WIKIMEDIA_PASSWORD = Deno.env.get("WIKIMEDIA_PASSWORD");
-
+const WIKIMEDIA_OAUTH_ACCESS_TOKEN = Deno.env.get(
+    "WIKIMEDIA_OAUTH_ACCESS_TOKEN",
+);
 const UNDER_GITHUB_ACTIONS = Deno.env.get("GITHUB_ACTIONS") === "true";
 
 const USER_AGENT =
@@ -29,7 +29,7 @@ function createEditSummary(page: string): string {
     return `Update ${page} from wikimedia-userscripts repository via GitHub Actions (${sha}@${ref} via run #${runId})`;
 }
 
-async function publishFromBuildTarget(target: BuildTarget) {
+async function publishFromBuildTarget(mwn: Mwn, target: BuildTarget) {
     let blob: string;
     try {
         blob = await Deno.readTextFile(target.expectedOutputLocation);
@@ -41,18 +41,10 @@ async function publishFromBuildTarget(target: BuildTarget) {
         );
         return;
     }
-    const apiUrl = new URL(WIKIS[target.targetwiki].url);
-    apiUrl.pathname = "/w/api.php";
-    const mwn = await Mwn.init({
-        apiUrl: apiUrl.toString(),
-        userAgent: USER_AGENT,
-        username: WIKIMEDIA_USERNAME,
-        password: WIKIMEDIA_PASSWORD,
-    });
     return mwn.save(
         target.targetpage,
         blob,
-        createEditSummary(target.name),
+        createEditSummary(target.targetpage),
     );
 }
 
@@ -74,9 +66,9 @@ async function getBuildTargets(): Promise<BuildTarget[]> {
 }
 
 export async function main(): Promise<void> {
-    if (!WIKIMEDIA_USERNAME || !WIKIMEDIA_PASSWORD) {
+    if (!WIKIMEDIA_OAUTH_ACCESS_TOKEN) {
         console.error(
-            "WIKIMEDIA_USERNAME and WIKIMEDIA_PASSWORD must be set in the environment.",
+            "WIKIMEDIA_OAUTH_ACCESS_TOKEN must be set in the environment.",
         );
         Deno.exit(1);
     }
@@ -86,19 +78,24 @@ export async function main(): Promise<void> {
             "Running under GitHub Actions!",
         );
     }
-    const promises = (await getBuildTargets()).map((target) =>
-        publishFromBuildTarget(target).then(
-            (response) => {
-                if (response?.nochange) {
-                    console.log(`No changes made to ${target.name}`);
-                } else {
-                    console.log("Update complete.");
-                    console.log(`Result: ${response?.result}`);
-                    console.log(`New revision ID: ${response?.newrevid}`);
-                }
-            },
-        )
-    );
+    const promises = (await getBuildTargets()).map(async (target) => {
+        const apiUrl = new URL(WIKIS[target.targetwiki].url);
+        apiUrl.pathname = "/w/api.php";
+        const mwn = await Mwn.init({
+            apiUrl: apiUrl.toString(),
+            userAgent: USER_AGENT,
+            OAuth2AccessToken: WIKIMEDIA_OAUTH_ACCESS_TOKEN,
+        });
+        const response = await publishFromBuildTarget(mwn, target);
+        console.debug(response);
+        if (response?.nochange) {
+            console.log(`No changes made to ${target.name}`);
+        } else {
+            console.log("Update complete.");
+            console.log(`Result: ${response?.result}`);
+            console.log(`New revision ID: ${response?.newrevid}`);
+        }
+    });
     await Promise.all(promises);
     console.log("All updates completed.");
 }
