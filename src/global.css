@@ -1,75 +1,38 @@
-/** 
-User:DinhHuy2010/global.css
-This file is used to apply global styles on all Wikimedia projects.
-*/
+/**
+ * User:DinhHuy2010/global.css
+ * Global styles for Wikimedia projects.
+ */
 
-#pt-betafeatures, #pt-betafeatures-sticky-header {
-    display: none;
+/* @import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap'); */
+/* @import url('https://fonts.googleapis.com/css2?family=Kite+One&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap");
+
+body *:where( :not(.material-icons,
+        [class*="material-icons-"],
+        [class*="material-symbols-"],
+        .fa,
+        .fas,
+        .far,
+        .fab,
+        .fa-solid,
+        .fa-regular,
+        .fa-brands,
+        .math,
+        .mwe-math-element,
+        .mwe-math-element *,
+        math,
+        math *)) {
+    font-family: "Ubuntu Sans", sans-serif !important;
 }
 
-/* Code syntax hightlighting */
-
-pre, code, .mw-highlight * {
-    font-family: "Google Sans", sans-serif;
-    font-size: inherit;
-}
-
-/* Bold */
-
-b, strong {
-    font-family: "Google Sans", sans-serif;
-    font-size: inherit;
-    font-weight: 700;
-}
-
-/* Italics */
-
-i {
-    font-family: "Google Sans", sans-serif;
-    font-style: italic;
-    font-size: inherit;
-}
-
-/* Main contents */
-
-.mw-page-container *, .mw-header * {
-    font-family: "Google Sans", sans-serif;
-}
-
-/* Headings */
-
-.mw-body h1, .mw-body h2, .mw-body h3, .mw-body h4, .mw-body h5, .mw-body h6 {
-    font-family: "Google Sans" !important;
-}
-
-/* Vector 2022 sticky header */
-
-.vector-header-container * {
-    font-family: "Google Sans", sans-serif;
-}
-
-/* Minerva skin */
-
-.skin-minerva > div#mw-mf-viewport {
-    font-family: "Google Sans", sans-serif;
-}
-
-/* Page Previews popups */
-.mwe-popups {
-    font-family: "Google Sans" !important;
-}
-
-/* Maybe <body>? */
-body * {
-    font-family: "Google Sans", sans-serif;
-}
-
-/* Recent changes */
-span.mw-rcfilters-ui-filterWrapperWidget-showNewChanges {
-    margin-right: -240px !important;
-}
-
-/* Legacy Vector opt out button */
-.skin-vector-2022 * > .vector-main-menu-action-opt-out {
-    display: none !important;
+pre,
+pre *,
+code,
+code *,
+kbd,
+samp,
+tt,
+.mw-highlight * {
+    font-family: "Google Sans Code", monospace !important;
 }

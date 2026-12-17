@@ -1,5 +1,4 @@
 import { Configuration } from "./types.ts";
-import { loadCascadiaMonoFont } from "./modules/font-loader.ts";
 import { executeOnEnWiki } from "./modules/enwiki.ts";
 import { executeToEnforce } from "./modules/forcetagineshow.ts";
 import { changeTalktoDiscussion } from "./modules/discussion.ts";
@@ -154,12 +153,6 @@ export const dhoptions: Configuration = {
                 title: "User:MPGuy2824/MoveToDraft.js",
             },
             filter: validOnWiki("enwiki"),
-        },
-        // Internal scripts
-        "CascadiaMonoLoader": {
-            type: "internal",
-            script: loadCascadiaMonoFont,
-            filter: validOnAnything(),
         },
         "changeTalktoDiscussion": {
             type: "internal",
