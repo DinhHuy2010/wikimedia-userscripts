@@ -23,5 +23,5 @@ export const VECTOR_SKINS = ["vector", "vector-2022"];
 export const SKIN = mw.config.get("skin");
 export const SKINS_FOR_VECTOR_SELECTOR = [...VECTOR_SKINS, "monobook"];
 
-export const GIT_BRANCH = "new";
+export const GIT_BRANCH = "nextgen-2026";
 export const REPOSITORY = "DinhHuy2010/wikimedia-userscripts";
