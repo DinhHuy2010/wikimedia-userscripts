@@ -4,7 +4,7 @@
  */
 
 const params = new URLSearchParams({
-    family: "Cascadia Mono:ital@0;1",
+    family: "Google Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700",
     display: "swap",
 });
 const WIKIBASE_DATA_NS = [640, 120, 146, 0];

@@ -10,14 +10,14 @@ This file is used to apply global styles on all Wikimedia projects.
 /* Code syntax hightlighting */
 
 pre, code, .mw-highlight * {
-    font-family: "Cascadia Mono", sans-serif;
+    font-family: "Google Sans", sans-serif;
     font-size: inherit;
 }
 
 /* Bold */
 
 b, strong {
-    font-family: "Cascadia Mono", sans-serif;
+    font-family: "Google Sans", sans-serif;
     font-size: inherit;
     font-weight: 700;
 }
@@ -25,7 +25,7 @@ b, strong {
 /* Italics */
 
 i {
-    font-family: "Cascadia Mono", sans-serif;
+    font-family: "Google Sans", sans-serif;
     font-style: italic;
     font-size: inherit;
 }
@@ -33,35 +33,35 @@ i {
 /* Main contents */
 
 .mw-page-container *, .mw-header * {
-    font-family: "Cascadia Mono", sans-serif;
+    font-family: "Google Sans", sans-serif;
 }
 
 /* Headings */
 
 .mw-body h1, .mw-body h2, .mw-body h3, .mw-body h4, .mw-body h5, .mw-body h6 {
-    font-family: "Cascadia Mono" !important;
+    font-family: "Google Sans" !important;
 }
 
 /* Vector 2022 sticky header */
 
 .vector-header-container * {
-    font-family: "Cascadia Mono", sans-serif;
+    font-family: "Google Sans", sans-serif;
 }
 
 /* Minerva skin */
 
 .skin-minerva > div#mw-mf-viewport {
-    font-family: "Cascadia Mono", sans-serif;
+    font-family: "Google Sans", sans-serif;
 }
 
 /* Page Previews popups */
 .mwe-popups {
-    font-family: "Cascadia Mono" !important;
+    font-family: "Google Sans" !important;
 }
 
 /* Maybe <body>? */
 body * {
-    font-family: "Cascadia Mono", sans-serif;
+    font-family: "Google Sans", sans-serif;
 }
 
 /* Recent changes */

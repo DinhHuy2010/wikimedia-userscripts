@@ -7209,7 +7209,7 @@
   },
   "wikidatawiki": {
     "db": "wikidatawiki",
-    "url": "https://wikidata.org/",
+    "url": "https://www.wikidata.org/",
     "wikidataitem": "Q2013",
     "editionwikidataitem": null,
     "label": "Wikidata",
