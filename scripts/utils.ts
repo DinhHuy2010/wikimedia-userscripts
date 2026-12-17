@@ -3,6 +3,7 @@
 // See CC-BY-4.0.LICENSE.txt and MIT.LICENSE.txt at the root repository for details
 
 import { BuildOptions, version } from "esbuild";
+import browserListToEsbuildTarget from "browserslist-to-esbuild";
 
 const buildDate = new Date().toISOString();
 
@@ -32,7 +33,10 @@ const COMMON_BUILD_OPTIONS: Partial<BuildOptions> = {
     outdir: "./build",
     banner: { js: HEADER_JS, css: HEADER_CSS },
     legalComments: "none",
-    target: ["es6"],
+    target: browserListToEsbuildTarget(),
+    supported: {
+        destructuring: true,
+    },
     metafile: true,
 };
 

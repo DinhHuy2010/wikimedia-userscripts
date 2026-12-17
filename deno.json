@@ -5,12 +5,13 @@
         "buildnpublish": "deno run --allow-read --allow-write=./scripts/built-files.json --allow-run --allow-env --env-file --allow-net --allow-sys scripts/bnp.ts"
     },
     "imports": {
-        "@std/assert": "jsr:@std/assert@1",
-        "@std/cli": "jsr:@std/cli@^1.0.22",
-        "browserslist-config-wikimedia": "npm:browserslist-config-wikimedia@^0.7.0",
-        "esbuild": "npm:esbuild@0.25.6",
-        "mwn": "npm:mwn@^3.0.1",
-        "types-mediawiki": "npm:types-mediawiki@^1.10.1"
+        "@std/assert": "jsr:@std/assert@^1.0.19",
+        "@std/cli": "jsr:@std/cli@^1.0.32",
+        "browserslist-config-wikimedia": "npm:browserslist-config-wikimedia@^0.9.0",
+        "browserslist-to-esbuild": "npm:browserslist-to-esbuild@^2.1.1",
+        "esbuild": "npm:esbuild@0.28.2",
+        "mwn": "npm:mwn@^3.0.3",
+        "types-mediawiki": "npm:types-mediawiki@^2.2.0"
     },
     "fmt": {
         "indentWidth": 4,
